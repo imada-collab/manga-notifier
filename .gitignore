@@ -1,0 +1,5 @@
+# クラウド上で自動生成されるファイル（公開リポジトリに上げない）
+data.json
+vapid_keys.json
+__pycache__/
+*.pyc
