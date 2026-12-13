@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>漫画 新話通知</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="新話通知">
+<meta name="theme-color" content="#1e293b">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: #0f172a; color: #e2e8f0; min-height: 100vh;
+  }
+  header {
+    background: #1e293b; padding: 14px 16px; position: sticky; top: 0;
+    display: flex; align-items: center; gap: 10px; box-shadow: 0 1px 6px rgba(0,0,0,.4);
+  }
+  header h1 { font-size: 17px; margin: 0; flex: 1; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; }
+  .card { background: #1e293b; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+  .row { display: flex; gap: 8px; }
+  input[type=url], input[type=text] {
+    flex: 1; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155;
+    background: #0f172a; color: #e2e8f0; font-size: 14px;
+  }
+  button {
+    padding: 10px 14px; border-radius: 8px; border: none; cursor: pointer;
+    background: #3b82f6; color: #fff; font-size: 14px; font-weight: 600;
+  }
+  button.secondary { background: #334155; }
+  button.danger { background: #7f1d1d; }
+  button:disabled { opacity: .5; cursor: default; }
+  .item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #334155; }
+  .item:last-child { border-bottom: none; }
+  .item .info { flex: 1; min-width: 0; }
+  .item .title { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .item .meta { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+  .item .meta a { color: #60a5fa; text-decoration: none; }
+  .item .err { color: #f87171; font-size: 11px; }
+  .badge { background: #16a34a; color:#fff; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .notice { font-size: 12px; color: #94a3b8; line-height: 1.6; }
+  #pushStatus { font-size: 13px; margin-top: 8px; }
+  #pushStatus.ok { color: #4ade80; }
+  #pushStatus.warn { color: #fbbf24; }
+  .empty { color: #64748b; font-size: 13px; text-align: center; padding: 18px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📖 漫画 新話通知</h1>
+  <button id="pushBtn" class="secondary">通知を有効化</button>
+</header>
+<main>
+  <div class="card">
+    <form id="addForm" class="row">
+      <input type="url" id="urlInput" placeholder="漫画のURLを貼り付け (例: …/ch-87)" required>
+      <button type="submit">登録</button>
+    </form>
+    <p class="notice">作品トップでも1話でもURLを貼り付けできます。登録後、10分ごとに新話をチェックし、更新があれば通知します。</p>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+      <strong style="font-size:14px;flex:1">登録中の作品</strong>
+      <span class="notice" id="subCount"></span>
+    </div>
+    <div id="list"><div class="empty">読み込み中…</div></div>
+  </div>
+
+  <p class="notice" id="iosHint" style="display:none">
+    💡 iPhone / iPad では、共有ボタン →「ホーム画面に追加」でアプリとして使えます（プッシュ通知には iOS 16.4 以降と「ホーム画面に追加」が必要です）。
+  </p>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
